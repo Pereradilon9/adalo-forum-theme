@@ -32,4 +32,6 @@
   --a-bar-top: #{dark-light-choose(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.07))};
   --a-bar-edge: #{dark-light-choose(rgb(19 33 29 / 0.07), rgb(255 255 255 / 0.08))};
   --a-bar-shade: #{dark-light-choose(rgb(19 33 29 / 0.35), rgb(0 0 0 / 0.7))};
+  // glow under the phone New topic button (softer at Night, where a bright glow looks muddy)
+  --a-fab-glow: #{dark-light-choose(rgb(0 122 99 / 0.45), rgb(63 208 174 / 0.28))};
 }

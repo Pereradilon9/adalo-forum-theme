@@ -167,12 +167,9 @@ body.adalo-bar-tucked .adalo-tabbar {
   height: $a-bar-h;
   border-radius: 999px;
   color: #fff;
-  background: radial-gradient(120% 120% at 30% 20%, #34c7a6 0%, #007a63 70%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 -6px 14px rgb(0 60 48 / 0.35),
-    0 14px 30px -10px rgb(0 122 99 / 0.75),
-    0 0 0 1px rgb(0 122 99 / 0.25);
+  // simple two-colour brand gradient (bright teal into Adalo teal) with a soft glow, nothing shiny
+  background: linear-gradient(135deg, #3fd0ae 0%, #007a63 100%);
+  box-shadow: 0 10px 24px -6px var(--a-fab-glow);
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.2s #{$a-ease}, box-shadow 0.2s ease;
 }
@@ -185,7 +182,7 @@ body.adalo-bar-tucked .adalo-tabbar {
   stroke-linecap: round;
 }
 .adalo-tabbar__fab:active {
-  transform: scale(0.92) rotate(90deg);
+  transform: scale(0.94);
 }
 
 // ---------- make room for the bar ----------
