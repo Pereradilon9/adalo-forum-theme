@@ -4,10 +4,20 @@
   "authors": "Adalo",
   "about_url": null,
   "license_url": null,
-  "theme_version": "0.6.0",
+  "theme_version": "0.7.0",
   "assets": {
     "hero-day": "assets/hero-day.jpg",
-    "hero-night": "assets/hero-night.jpg"
+    "hero-night": "assets/hero-night.jpg",
+    "cat-help": "assets/cat/help.jpg",
+    "cat-announcements": "assets/cat/announcements.jpg",
+    "cat-roadmap": "assets/cat/roadmap.jpg",
+    "cat-app-showcase": "assets/cat/app-showcase.jpg",
+    "cat-resources-tutorials": "assets/cat/resources-tutorials.jpg",
+    "cat-changelog": "assets/cat/changelog.jpg",
+    "cat-general-discussion": "assets/cat/general-discussion.jpg",
+    "cat-jobs-freelance": "assets/cat/jobs-freelance.jpg",
+    "cat-success-stories": "assets/cat/success-stories.jpg",
+    "cat-contests": "assets/cat/contests.jpg"
   },
   "color_schemes": {
     "Adalo Day": {
