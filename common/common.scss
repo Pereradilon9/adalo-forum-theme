@@ -1,1 +1,153 @@
-// Adalo Community 2027: shared styles. Filled in phase 1 (colours, type, header).
+// Adalo Community 2027
+// Phase 1: type, surfaces, buttons, glass header.
+// Performance rules for every phase: animate only transform/opacity (or one custom property on
+// one small element), one backdrop-filter (the header), no web fonts beyond the one base font,
+// and every animation stops under prefers-reduced-motion.
+
+:root {
+  --a-radius-s: 10px;
+  --a-radius: 16px;
+  --a-radius-l: 22px;
+  --a-card: #fff;
+  --a-line: #e7ecea;
+  --a-mute: #5e6b67;
+  --a-shadow: 0 1px 2px rgb(19 33 29 / 0.04), 0 8px 24px -12px rgb(19 33 29 / 0.18);
+  --a-teal: #007a63;
+  --a-teal-hi: #1fb394;
+}
+
+// dark palette (Discourse switches palettes; these are the extras the palette has no slot for)
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-scheme) {
+    --a-card: #17191b;
+    --a-line: #262a2c;
+    --a-mute: #9db0aa;
+    --a-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+    --a-teal: #6fd6bd;
+  }
+}
+:root.dark-scheme {
+  --a-card: #17191b;
+  --a-line: #262a2c;
+  --a-mute: #9db0aa;
+  --a-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  --a-teal: #6fd6bd;
+}
+
+// ---------- type ----------
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, .fancy-title {
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.topic-list .main-link a.title,
+.topic-list .main-link .raw-topic-link {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+// ---------- buttons ----------
+.btn {
+  border-radius: var(--a-radius-s);
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--tertiary);
+  color: var(--secondary);
+}
+
+// main call to action: a light that travels around the border
+@property --a-loop {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+#create-topic,
+.sign-up-button {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--tertiary), var(--tertiary)) padding-box,
+    conic-gradient(from var(--a-loop), var(--a-teal-hi), #fff 12%, var(--a-teal-hi) 25%, var(--tertiary) 50%, var(--a-teal-hi)) border-box;
+  color: var(--secondary);
+  animation: a-loop 4s linear infinite;
+  box-shadow: 0 8px 20px -10px rgb(0 122 99 / 0.7);
+}
+#create-topic .d-icon {
+  color: inherit;
+}
+@keyframes a-loop {
+  to {
+    --a-loop: 360deg;
+  }
+}
+
+// ---------- glass header ----------
+.d-header-wrap {
+  background: transparent;
+}
+.d-header {
+  background: transparent;
+  box-shadow: none;
+  height: auto;
+  padding: 0.75rem 0 0.25rem;
+}
+.d-header .contents {
+  min-height: 3.6rem;
+  padding: 0 0.5rem 0 1.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--header_background) 76%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 8%, transparent),
+    0 12px 32px -18px rgb(0 0 0 / 0.35);
+}
+.d-header #site-logo {
+  max-height: 2rem;
+}
+// existing header links (Changelog, Roadmap) read as plain nav text
+.d-header .custom-header-links .headerLink a {
+  font-weight: 600;
+  font-size: var(--font-down-1);
+  color: var(--a-mute);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+}
+.d-header .custom-header-links .headerLink a:hover {
+  color: var(--primary);
+  background: var(--hover);
+}
+.d-header-icons .btn-flat .d-icon {
+  color: var(--a-mute);
+}
+.d-header-icons .btn-flat:hover .d-icon {
+  color: var(--primary);
+}
+
+// ---------- surfaces ----------
+.topic-list,
+.category-list,
+.topic-post .topic-body,
+.user-card,
+.menu-panel {
+  border-radius: var(--a-radius);
+}
+
+// ---------- motion off when asked ----------
+@media (prefers-reduced-motion: reduce) {
+  #create-topic,
+  .sign-up-button {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}

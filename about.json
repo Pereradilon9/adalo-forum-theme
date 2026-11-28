@@ -4,7 +4,36 @@
   "authors": "Adalo",
   "about_url": null,
   "license_url": null,
-  "theme_version": "0.1.0",
+  "theme_version": "0.2.0",
   "assets": {},
-  "color_schemes": {}
+  "color_schemes": {
+    "Adalo Day": {
+      "primary": "13211D",
+      "secondary": "F4F7F6",
+      "tertiary": "007A63",
+      "quaternary": "007A63",
+      "header_background": "FFFFFF",
+      "header_primary": "13211D",
+      "highlight": "FFE9A8",
+      "selected": "DFF1EC",
+      "hover": "EAF1EE",
+      "danger": "C7351B",
+      "success": "06614F",
+      "love": "D9472B"
+    },
+    "Adalo Night": {
+      "primary": "E9EEEC",
+      "secondary": "111314",
+      "tertiary": "6FD6BD",
+      "quaternary": "6FD6BD",
+      "header_background": "17191B",
+      "header_primary": "E9EEEC",
+      "highlight": "5A4A12",
+      "selected": "1F2A27",
+      "hover": "1B1F20",
+      "danger": "FF8A70",
+      "success": "6FD6BD",
+      "love": "FF7A66"
+    }
+  }
 }
