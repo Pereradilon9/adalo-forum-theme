@@ -39,7 +39,7 @@ class AdaloGreeting extends Component {
     <div class="adalo-greet">
       {{#if this.firstName}}
         <h1 class="adalo-greet__title">{{this.hello}},
-          <b>{{this.firstName}}</b></h1>
+          <b>{{this.firstName}}!</b></h1>
       {{else}}
         <h1 class="adalo-greet__title">Welcome to the
           <b>Adalo community</b></h1>
