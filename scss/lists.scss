@@ -271,28 +271,27 @@ html:not(.mobile-view) .topic-list td:last-child {
   background: color-mix(in srgb, var(--a-teal) 5%, var(--a-card));
 }
 
-// ---------- home sidebar (adalo-home.gjs): a right column on wide desktop screens ----------
+// ---------- Home, like the canvas (adalo-home.gjs) ----------
+// core's filter row and New Topic button give way to the tabs in the list card and the header button
+body.adalo-home .list-controls {
+  display: none;
+}
+// the canvas list has Topic / Posters / Replies / Activity
+body.adalo-home .topic-list .views {
+  display: none;
+}
+.adalo-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
 .adalo-side {
-  display: none; // only where there's room for it (below)
+  display: none; // only on wide desktop screens
 }
 @media (min-width: 1000px) {
-  // the sidebar adds body.adalo-has-side while it's on screen. Core renders the list inside
-  // #list-area > .contents, next to the slot that holds the sidebar: that becomes two columns.
-  html:not(.mobile-view) body.adalo-has-side #list-area .contents {
-    display: grid;
+  html:not(.mobile-view) .adalo-home {
     grid-template-columns: minmax(0, 1fr) 300px;
-    column-gap: 1.5rem;
-    align-items: start;
-  }
-  html:not(.mobile-view) body.adalo-has-side #list-area .contents > * {
-    grid-column: 1;
-    min-width: 0;
-  }
-  // the slot holding the sidebar spans the whole height of the list and stays in view while scrolling
-  html:not(.mobile-view) body.adalo-has-side #list-area .contents > :has(.adalo-side) {
-    grid-column: 2;
-    grid-row: 1 / span 999;
-    align-self: stretch;
   }
   html:not(.mobile-view) .adalo-side {
     position: sticky;
@@ -302,6 +301,167 @@ html:not(.mobile-view) .topic-list td:last-child {
     gap: 1rem;
   }
 }
+.adalo-home__main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+// pinned topic card
+.adalo-pin {
+  display: block;
+  padding: 1.1rem 1.4rem 1.2rem;
+  border-radius: var(--a-radius-l);
+  background: var(--a-card);
+  box-shadow: var(--a-shadow), inset 0 0 0 1px var(--a-line);
+  color: var(--primary);
+}
+.adalo-pin:hover {
+  box-shadow: var(--a-shadow), inset 0 0 0 1px color-mix(in srgb, var(--a-teal) 40%, var(--a-line));
+}
+.adalo-pin__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  color: var(--a-mute);
+}
+.adalo-pin__meta svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--a-teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.adalo-pin__meta i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.adalo-pin__body {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.45rem;
+}
+.adalo-pin__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.adalo-pin__text b {
+  font-size: var(--font-up-2);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.adalo-pin__text small {
+  font-size: var(--font-0);
+  line-height: 1.55;
+  color: var(--a-mute);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.adalo-pin__side {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.adalo-pin__faces {
+  display: inline-flex;
+}
+.adalo-pin__faces img {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--a-card);
+}
+.adalo-pin__faces img + img {
+  margin-left: -10px;
+}
+.adalo-pin__n {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+.adalo-pin__n b {
+  font-size: var(--font-up-2);
+  font-weight: 700;
+}
+.adalo-pin__n small {
+  font-size: var(--font-down-2);
+  color: var(--a-mute);
+}
+
+// the list card: tabs in its header, core's real list inside
+.adalo-home__list {
+  border-radius: var(--a-radius-l);
+  background: var(--a-card);
+  box-shadow: var(--a-shadow), inset 0 0 0 1px var(--a-line);
+  overflow: hidden;
+}
+.adalo-home__list .topic-list {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.adalo-home__tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--a-line);
+}
+.adalo-home__tabs nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.adalo-home__tabs nav a {
+  padding: 1rem 0 0.85rem;
+  font-weight: 600;
+  color: var(--a-mute);
+}
+.adalo-home__tabs nav a:hover {
+  color: var(--primary);
+}
+.adalo-home__tabs nav a.on {
+  color: var(--primary);
+  box-shadow: inset 0 -2.5px 0 var(--tertiary);
+}
+.adalo-home__all {
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  color: var(--tertiary);
+}
+// phones: same stack, tighter
+.mobile-view .adalo-pin {
+  padding: 1rem 1.1rem;
+}
+.mobile-view .adalo-pin__body {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.mobile-view .adalo-pin__text b {
+  font-size: var(--font-up-1);
+}
+.mobile-view .adalo-home__tabs {
+  padding: 0 1rem;
+}
+.mobile-view .adalo-home__tabs nav {
+  gap: 1.1rem;
+}
+
 .adalo-side__card {
   border-radius: var(--a-radius-l);
   background: var(--a-card);

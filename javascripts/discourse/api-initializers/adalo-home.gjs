@@ -1,11 +1,16 @@
-// Home sidebar (desktop, home lists only): Categories with photos, the most-voted Roadmap ideas,
-// and this year's Top Builders. It sits at the top of the list area; CSS turns it into a right
-// column on wide screens (lists.scss).
+// Home, built like the approved canvas. On the home lists (Latest / New / Top) the theme wraps core's
+// list area (the "discovery-list-area" wrapper outlet) and lays it out itself:
+//   pinned topic card · a list card with the tabs in its header and core's real topic list inside ·
+//   and, on wide desktop screens, a sidebar: Categories with photos, Most wanted roadmap ideas,
+//   Top Builders this year.
+// Core's list keeps working as-is (infinite scroll, read state, keyboard shortcuts) because it is
+// rendered through {{yield}}. Everywhere else the outlet renders core's content untouched.
 // Data: categories come from what Discourse already loaded (free). Roadmap and Top Builders are one
 // small public request each, made once per visit and only when this sidebar is on screen.
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { service } from "@ember/service";
+import { trustHTML } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import bodyClass from "discourse/helpers/body-class";
 import { apiInitializer } from "discourse/lib/api";
@@ -109,7 +114,6 @@ class AdaloHomeSide extends Component {
 
   <template>
     {{#if this.show}}
-      {{bodyClass "adalo-has-side"}}
       <aside class="adalo-side" aria-label="Around the forum">
         <section class="adalo-side__card">
           <header><h2>Categories</h2><a href="/categories">All</a></header>
@@ -157,6 +161,121 @@ class AdaloHomeSide extends Component {
   </template>
 }
 
+const isHomeList = (router) =>
+  LIST_ROUTES.includes(router.currentRouteName || "") && HOME.test(router.currentURL || "/");
+
+class AdaloHome extends Component {
+  @service router;
+
+  get isHome() {
+    return isHomeList(this.router);
+  }
+
+  get route() {
+    return this.router.currentRouteName || "";
+  }
+
+  get tabs() {
+    const r = this.route;
+    return [
+      { label: "Latest", href: "/latest", on: r === "discovery.latest" },
+      { label: "New", href: "/new", on: r === "discovery.new" || r === "discovery.unread" },
+      { label: "Top", href: "/top", on: r === "discovery.top" },
+    ];
+  }
+
+  // the first pinned topic becomes the big card above the list (and its row is hidden below)
+  get pinned() {
+    const topics = this.args.outletArgs?.model?.topics || [];
+    const t = topics.find((x) => x.pinned);
+    if (!t) {
+      return null;
+    }
+    return {
+      id: t.id,
+      title: t.title,
+      url: t.url || `/t/${t.slug}/${t.id}`,
+      excerpt: t.excerpt ? trustHTML(t.excerpt) : null,
+      category: t.category?.name,
+      color: t.category ? `#${t.category.color}` : "transparent",
+      replies: Math.max(0, (t.posts_count || 1) - 1),
+      faces: (t.posters || [])
+        .slice(0, 4)
+        .map((p) => p.user?.avatar_template)
+        .filter(Boolean)
+        .map((a) => avatar(a, 48)),
+      hideRow: trustHTML(`.topic-list-item[data-topic-id="${Number(t.id)}"]{display:none}`),
+    };
+  }
+
+  <template>
+    {{#if this.isHome}}
+      {{bodyClass "adalo-home"}}
+      <div class="adalo-home">
+        <div class="adalo-home__main">
+          {{#if this.pinned}}
+            <style>{{this.pinned.hideRow}}</style>
+            <a class="adalo-pin" href={{this.pinned.url}}>
+              <span class="adalo-pin__meta">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 4 4H6l4-4zM12 14v6" /></svg>
+                Pinned
+                {{#if this.pinned.category}}
+                  · <i style="background: {{this.pinned.color}}"></i>{{this.pinned.category}}
+                {{/if}}
+              </span>
+              <span class="adalo-pin__body">
+                <span class="adalo-pin__text">
+                  <b>{{this.pinned.title}}</b>
+                  {{#if this.pinned.excerpt}}<small>{{this.pinned.excerpt}}</small>{{/if}}
+                </span>
+                <span class="adalo-pin__side">
+                  <span class="adalo-pin__faces">
+                    {{#each this.pinned.faces as |src|}}<img src={{src}} alt="" />{{/each}}
+                  </span>
+                  <span class="adalo-pin__n"><b>{{this.pinned.replies}}</b><small>replies</small></span>
+                </span>
+              </span>
+            </a>
+          {{/if}}
+
+          <section class="adalo-home__list">
+            <header class="adalo-home__tabs">
+              <nav aria-label="Topic lists">
+                {{#each this.tabs as |t|}}
+                  <a href={{t.href}} class={{if t.on "on"}} aria-current={{if t.on "page"}}>{{t.label}}</a>
+                {{/each}}
+              </nav>
+              <a class="adalo-home__all" href="/latest">All topics</a>
+            </header>
+            {{yield}}
+          </section>
+        </div>
+        <AdaloHomeSide />
+      </div>
+    {{else}}
+      {{yield}}
+    {{/if}}
+  </template>
+}
+
+// New topic in the desktop header, like the canvas (phones use the + in the bottom bar)
+class AdaloHeaderNew extends Component {
+  @service site;
+  @service currentUser;
+
+  <template>
+    {{#if this.currentUser}}
+      {{#unless this.site.mobileView}}
+        <a class="adalo-new" href="/new-topic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          <span>New topic</span>
+        </a>
+      {{/unless}}
+    {{/if}}
+  </template>
+}
+
 export default apiInitializer((api) => {
-  api.renderInOutlet("discovery-list-container-top", AdaloHomeSide);
+  api.renderInOutlet("discovery-list-area", AdaloHome);
+  api.renderInOutlet("after-header-panel", AdaloHeaderNew);
 });

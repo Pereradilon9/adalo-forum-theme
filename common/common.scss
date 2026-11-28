@@ -439,3 +439,48 @@ body:not(.has-sidebar-page) .welcome-banner::after {
   justify-content: center;
   column-gap: 1.75rem;
 }
+
+// ---------- New topic in the desktop header (adalo-home.gjs), like the canvas ----------
+.adalo-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.6rem;
+  margin-left: 0.5rem;
+  padding: 0 1.1rem 0 0.9rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: var(--font-down-1);
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--secondary);
+  background:
+    linear-gradient(var(--primary), var(--primary)) padding-box,
+    conic-gradient(from var(--a-loop), var(--a-teal-hi), #fff 12%, var(--a-teal-hi) 25%, var(--primary) 50%, var(--a-teal-hi)) border-box;
+  animation: a-loop 4s linear infinite;
+  box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.45);
+}
+.adalo-new:hover {
+  color: var(--secondary);
+}
+.adalo-new svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+@media (max-width: 900px) {
+  .adalo-new span {
+    display: none;
+  }
+  .adalo-new {
+    padding: 0 0.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adalo-new {
+    animation: none;
+  }
+}
