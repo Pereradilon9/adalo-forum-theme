@@ -151,3 +151,48 @@ h1, h2, h3, .fancy-title {
     transition: none;
   }
 }
+
+// ---------- main nav in the header ----------
+.adalo-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0 auto 0 1.5rem;
+}
+.adalo-nav a {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  color: var(--a-mute);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.adalo-nav a:hover {
+  color: var(--primary);
+  background: var(--hover);
+}
+.adalo-nav a.on {
+  color: var(--primary);
+  background: var(--a-card);
+  box-shadow: 0 1px 2px rgb(19 33 29 / 0.08), inset 0 0 0 1px var(--a-line);
+}
+// our nav replaces the old header-links component if it is ever attached to this theme
+.d-header .custom-header-links {
+  display: none;
+}
+// phones get the bottom bar (phase 7), not header links
+.mobile-view .adalo-nav {
+  display: none;
+}
+@media (max-width: 900px) {
+  .adalo-nav {
+    display: none;
+  }
+}
+
+// titles in the Latest column on the categories home page match the topic list
+.latest-topic-list-item .main-link a.title,
+.category-list-item .category-name {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
