@@ -85,12 +85,76 @@
   font-weight: 650;
 }
 
-// ---------- summary card at the end (views, people) ----------
-.topic-map {
-  border-radius: var(--a-radius-l);
+// post cards hug their content instead of stretching across the empty column on the right
+.topic-post article.boxed {
+  max-width: calc(
+    var(--topic-avatar-width, 45px) + var(--topic-body-width, 690px) +
+      (var(--topic-body-width-padding, 0.75rem) * 2) + 3.8rem
+  );
+}
+
+// ---------- views / people / Summarize ----------
+// inside the first post: no box of its own, just a hairline above it (no card inside a card)
+.topic-post .topic-map.--op {
+  margin-top: 0.75rem;
+  padding-top: 0.25rem;
+  border: 0;
+  border-top: 1px solid var(--a-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+// after the last post: a small card of its own, as wide as the posts
+.topic-map.--bottom {
+  max-width: calc(
+    var(--topic-avatar-width, 45px) + var(--topic-body-width, 690px) +
+      (var(--topic-body-width-padding, 0.75rem) * 2) + 3.8rem
+  );
+  padding: 0.35rem 1rem;
+  border: 0;
+  border-radius: var(--a-radius);
   background: var(--a-card);
   box-shadow: inset 0 0 0 1px var(--a-line);
-  border-top: 0;
+}
+.topic-map .btn {
+  border: 0;
+  border-radius: 12px;
+  background: var(--a-card);
+  box-shadow: inset 0 0 0 1px var(--a-line);
+  font-weight: 600;
+}
+.topic-map .btn:hover {
+  background: var(--d-hover);
+}
+
+// ---------- buttons under the topic (Share, Bookmark, Flag, Reply, notifications) ----------
+#topic-footer-buttons .btn:not(.btn-primary),
+.topic-notifications-button .select-kit-header,
+.pinned-button .select-kit-header {
+  border: 0;
+  border-radius: 12px;
+  background: var(--a-card);
+  box-shadow: inset 0 0 0 1px var(--a-line);
+  color: var(--primary);
+  font-weight: 600;
+}
+#topic-footer-buttons .btn:not(.btn-primary):hover,
+.topic-notifications-button .select-kit-header:hover,
+.pinned-button .select-kit-header:hover {
+  background: var(--d-hover);
+}
+#topic-footer-buttons .btn:not(.btn-primary) .d-icon {
+  color: var(--a-mute);
+}
+#topic-footer-buttons .btn-primary {
+  border-radius: 12px;
+}
+#topic-footer-buttons .topic-footer-main-buttons {
+  gap: 0.5rem;
+}
+.topic-notifications-button .reason,
+.pinned-button .reason {
+  color: var(--a-mute);
 }
 
 // ---------- phones: tighter cards ----------

@@ -176,3 +176,42 @@
 .categories-and-latest .latest-topic-list-item:hover {
   background: var(--d-hover);
 }
+
+// "Latest" heading and "More" button inside the Latest card, padded like the category list
+.categories-and-latest .latest-topic-list .table-heading {
+  padding: 1rem 1.25rem 0.6rem;
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  color: var(--a-mute);
+  border-bottom: 1px solid var(--a-line);
+}
+.categories-and-latest .latest-topic-list .more-topics {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem 1.25rem 1rem;
+}
+.categories-and-latest .latest-topic-list .more-topics .btn {
+  float: none;
+  margin: 0;
+}
+
+// quiet secondary buttons used across lists and topics: card colour, hairline ring, no heavy border
+%a-soft-btn {
+  border: 0;
+  border-radius: 12px;
+  background: var(--a-card);
+  box-shadow: inset 0 0 0 1px var(--a-line);
+  color: var(--primary);
+  font-weight: 600;
+}
+%a-soft-btn-hover {
+  background: var(--d-hover);
+}
+.categories-and-latest .more-topics .btn,
+.navigation-controls .btn.btn-default {
+  @extend %a-soft-btn;
+}
+.categories-and-latest .more-topics .btn:hover,
+.navigation-controls .btn.btn-default:hover {
+  @extend %a-soft-btn-hover;
+}
