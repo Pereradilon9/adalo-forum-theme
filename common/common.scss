@@ -281,11 +281,6 @@ body:not(.has-sidebar-page) .welcome-banner::after {
   font-size: var(--font-up-1);
   background: transparent;
 }
-.welcome-banner .search-input--welcome-banner:focus-within {
-  box-shadow:
-    0 0 0 2px var(--tertiary),
-    0 18px 40px -20px rgb(0 0 0 / 0.45);
-}
 
 // quick links under the search box
 .adalo-quick {
@@ -318,4 +313,59 @@ body:not(.has-sidebar-page) .welcome-banner::after {
   .adalo-quick {
     gap: 0.25rem 1rem;
   }
+}
+
+// travelling light around the hero search field: a 2px ring drawn on ::before and masked so the
+// glass inside stays see-through. Same --a-loop angle as the New Topic button, slower and softer.
+// On focus the light stops and becomes a solid teal ring.
+.welcome-banner .search-input--welcome-banner {
+  position: relative;
+}
+.welcome-banner .search-input--welcome-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--a-loop),
+    transparent 0 55%,
+    var(--a-teal-hi) 70%,
+    #fff 76%,
+    var(--a-teal-hi) 82%,
+    transparent 95%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: a-loop 6s linear infinite;
+}
+.welcome-banner .search-input--welcome-banner:focus-within::before {
+  animation: none;
+  background: var(--tertiary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-banner .search-input--welcome-banner::before {
+    animation: none;
+    background: color-mix(in srgb, var(--tertiary) 45%, transparent);
+  }
+}
+
+// match the canvas: 60px tall, 20px corners. Core's search styles are more specific, so this
+// selector carries the extra classes. The ring (::before) inherits the same corners.
+.welcome-banner .welcome-banner__search-menu .search-input.search-input--welcome-banner {
+  min-height: 60px;
+  border-radius: 20px;
+  border: 0;
+  background: var(--a-glass);
+}
+.welcome-banner .welcome-banner__search-menu .search-input.search-input--welcome-banner::before {
+  z-index: 2; // above the field's own children so the light is never covered
+}
+.welcome-banner .welcome-banner__search-menu .search-input.search-input--welcome-banner:hover {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 9%, transparent),
+    0 0 0 4px rgb(0 122 99 / 0.18),
+    0 18px 40px -20px rgb(0 0 0 / 0.45);
 }
