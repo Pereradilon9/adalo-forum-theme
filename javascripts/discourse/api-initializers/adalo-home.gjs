@@ -7,6 +7,7 @@ import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { service } from "@ember/service";
 import { ajax } from "discourse/lib/ajax";
+import bodyClass from "discourse/helpers/body-class";
 import { apiInitializer } from "discourse/lib/api";
 
 const HOME = /^\/(latest|new|unread|top)?(\?.*)?$/;
@@ -108,6 +109,7 @@ class AdaloHomeSide extends Component {
 
   <template>
     {{#if this.show}}
+      {{bodyClass "adalo-has-side"}}
       <aside class="adalo-side" aria-label="Around the forum">
         <section class="adalo-side__card">
           <header><h2>Categories</h2><a href="/categories">All</a></header>
