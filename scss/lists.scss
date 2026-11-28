@@ -632,3 +632,18 @@ body.adalo-home-root .adalo-home__list .topic-list-bottom {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+// /latest, /new, /top: their own plain page. No hero, no pinned card, no sidebar: a title, the tabs and
+// the full list that keeps loading. Home ("/") keeps the hero, pinned card and sidebar.
+body.adalo-home:not(.adalo-home-root) .welcome-banner {
+  display: none;
+}
+.adalo-home--list {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.adalo-home__title {
+  margin: 0.75rem 0 0.25rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

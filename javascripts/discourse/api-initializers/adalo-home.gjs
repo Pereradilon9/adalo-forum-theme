@@ -181,6 +181,21 @@ class AdaloHome extends Component {
     return this.router.currentRouteName || "";
   }
 
+  get showPinned() {
+    return this.isRoot && !!this.pinned;
+  }
+
+  get listTitle() {
+    const r = this.route;
+    if (r === "discovery.new" || r === "discovery.unread") {
+      return "New topics";
+    }
+    if (r === "discovery.top") {
+      return "Top topics";
+    }
+    return "Latest topics";
+  }
+
   get tabs() {
     const r = this.route;
     return [
@@ -220,9 +235,12 @@ class AdaloHome extends Component {
     {{#if this.isHome}}
       {{bodyClass "adalo-home"}}
       {{#if this.isRoot}}{{bodyClass "adalo-home-root"}}{{/if}}
-      <div class="adalo-home">
+      <div class="adalo-home {{unless this.isRoot 'adalo-home--list'}}">
         <div class="adalo-home__main">
-          {{#if this.pinned}}
+          {{#unless this.isRoot}}
+            <h1 class="adalo-home__title">{{this.listTitle}}</h1>
+          {{/unless}}
+          {{#if this.showPinned}}
             <style>{{this.pinned.hideRow}}</style>
             <a class="adalo-pin" href={{this.pinned.url}}>
               <span class="adalo-pin__meta">
@@ -265,7 +283,7 @@ class AdaloHome extends Component {
             {{/if}}
           </section>
         </div>
-        <AdaloHomeSide />
+        {{#if this.isRoot}}<AdaloHomeSide />{{/if}}
       </div>
     {{else}}
       {{yield}}
