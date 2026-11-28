@@ -1,0 +1,13 @@
+// Compiled once per colour palette (Adalo Day and Adalo Night), so these follow the forum's own
+// light/dark switch. dark-light-choose(light value, dark value).
+:root {
+  --a-card: #{dark-light-choose(#ffffff, #17191b)};
+  --a-line: #{dark-light-choose(#e7ecea, #262a2c)};
+  --a-mute: #{dark-light-choose(#5e6b67, #9db0aa)};
+  --a-teal: #{dark-light-choose(#007a63, #6fd6bd)};
+  --a-teal-hi: #{dark-light-choose(#1fb394, #8fe3cd)};
+  --a-shadow: #{unquote(dark-light-choose(
+      "0 1px 2px rgb(19 33 29 / 0.04), 0 8px 24px -12px rgb(19 33 29 / 0.18)",
+      "0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -14px rgb(0 0 0 / 0.7)"
+    ))};
+}
