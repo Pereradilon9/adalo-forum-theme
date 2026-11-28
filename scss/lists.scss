@@ -66,7 +66,7 @@
 .topic-list .topic-list-item {
   border-bottom: 0;
 }
-.topic-list .topic-list-item > td {
+html:not(.mobile-view) .topic-list .topic-list-item > td {
   padding-top: 0.9rem;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--a-line);
@@ -77,12 +77,13 @@
 .topic-list .topic-list-item:hover > td {
   background: var(--d-hover);
 }
-.topic-list th:first-child,
-.topic-list td:first-child {
+// roomier gutters on desktop only; phones keep core's sizing (see the phones section)
+html:not(.mobile-view) .topic-list th:first-child,
+html:not(.mobile-view) .topic-list td:first-child {
   padding-left: 1.5rem;
 }
-.topic-list th:last-child,
-.topic-list td:last-child {
+html:not(.mobile-view) .topic-list th:last-child,
+html:not(.mobile-view) .topic-list td:last-child {
   padding-right: 1.5rem;
 }
 .topic-list .topic-excerpt {
@@ -214,4 +215,46 @@
 .categories-and-latest .more-topics .btn:hover,
 .navigation-controls .btn.btn-default:hover {
   @extend %a-soft-btn-hover;
+}
+
+// ---------- phones ----------
+// On phones core renders the categories page as one box per category, each holding a small
+// topic list. One card per category; the list inside stays flat (no card inside a card).
+.mobile-view .category-list {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+}
+.mobile-view .category-list .category-list-item {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0 0.25rem;
+  border-radius: var(--a-radius); // core's coloured left border stays as the category accent
+  background: var(--a-card);
+  box-shadow: var(--a-shadow);
+  overflow: hidden;
+}
+.mobile-view .category-list .topic-list {
+  width: 100%;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.mobile-view .category-list .category-topics-count {
+  padding: 0.5rem 1rem 0.6rem;
+  border-top: 1px solid var(--a-line);
+}
+// phone list cells keep core's padding: the desktop gutters above are desktop-only, because on
+// phones they pushed the tables past the screen edge
+.mobile-view .topic-list {
+  border-radius: var(--a-radius);
+}
+// long subcategory names ("External Collections, Custom Actions & Collections") are kept on one
+// line by core and run off small screens; let them wrap
+.mobile-view .category-list .badge-category__wrapper,
+.mobile-view .category-list .badge-category,
+.mobile-view .category-list .badge-category__name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }

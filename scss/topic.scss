@@ -116,6 +116,19 @@
   background: var(--a-card);
   box-shadow: inset 0 0 0 1px var(--a-line);
 }
+// stats (views, likes, links) read as plain text; only real actions like Summarize get a button edge
+.topic-map .topic-map__stats .btn {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding-inline: 0.25rem;
+  color: var(--a-mute);
+  font-weight: 600;
+}
+.topic-map .topic-map__stats .btn:hover {
+  background: none;
+  color: var(--primary);
+}
 .topic-map .btn {
   border: 0;
   border-radius: 12px;
