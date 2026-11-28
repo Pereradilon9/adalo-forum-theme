@@ -1,0 +1,8 @@
+# local tool config can hold API keys: never commit
+.discourse-site
+.discourse_theme*
+discourse_theme.conf
+.env
+node_modules/
+.DS_Store
+Thumbs.db
