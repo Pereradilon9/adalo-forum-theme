@@ -369,3 +369,7 @@ body:not(.has-sidebar-page) .welcome-banner::after {
     0 0 0 4px rgb(0 122 99 / 0.18),
     0 18px 40px -20px rgb(0 0 0 / 0.45);
 }
+
+// ---------- phase 3: lists and topic page (scss/ folder) ----------
+@import "lists";
+@import "topic";

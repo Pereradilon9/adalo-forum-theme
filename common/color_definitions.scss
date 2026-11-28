@@ -20,4 +20,8 @@
   --a-hero-ink: #{dark-light-choose(#13211d, #ffffff)};
   --a-hero-accent: #{dark-light-choose(#007a63, #8fe3cd)};
   --a-glass: #{dark-light-choose(rgb(255 255 255 / 0.88), rgb(20 22 24 / 0.92))};
+  // solved / accepted answer
+  --a-ok: #{dark-light-choose(#06614f, #6fd6bd)};
+  --a-ok-bg: #{dark-light-choose(#dff1ec, #12302a)};
+  --a-ok-line: #{dark-light-choose(#9fd6c6, #2a5a50)};
 }

@@ -1,0 +1,175 @@
+// Phase 3a: filter row, topic lists, categories page.
+// Lists become white cards on the mist background; rows keep core's markup and behaviour.
+
+// ---------- filter row (Categories / Tags dropdowns, Latest / New / Top) ----------
+.navigation-container {
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.navigation-container .category-breadcrumb .select-kit-header {
+  border: 0;
+  border-radius: 12px;
+  background: var(--a-card);
+  box-shadow: inset 0 0 0 1px var(--a-line);
+  font-weight: 600;
+}
+.navigation-container .category-breadcrumb .select-kit-header:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tertiary) 45%, var(--a-line));
+}
+#navigation-bar.nav-pills > li > a {
+  font-weight: 600;
+  color: var(--a-mute);
+  border-radius: 0;
+  background: none;
+}
+#navigation-bar.nav-pills > li > a:hover {
+  color: var(--primary);
+  background: none;
+}
+#navigation-bar.nav-pills > li > a.active,
+#navigation-bar.nav-pills > li.active > a {
+  color: var(--primary);
+  background: none;
+  box-shadow: inset 0 -2.5px 0 var(--tertiary);
+}
+.navigation-controls .btn:not(#create-topic) {
+  border-radius: 12px;
+}
+
+// ---------- shared card look ----------
+%a-list-card {
+  background: var(--a-card);
+  border-radius: var(--a-radius-l);
+  box-shadow: var(--a-shadow), inset 0 0 0 1px var(--a-line);
+}
+
+// ---------- topic list ----------
+.topic-list {
+  @extend %a-list-card;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.topic-list .topic-list-header th {
+  padding-top: 1rem;
+  padding-bottom: 0.6rem;
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  color: var(--a-mute);
+  border-bottom: 1px solid var(--a-line);
+}
+.topic-list .topic-list-header th button {
+  color: inherit;
+  font-weight: inherit;
+}
+.topic-list .topic-list-item {
+  border-bottom: 0;
+}
+.topic-list .topic-list-item > td {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--a-line);
+}
+.topic-list .topic-list-item:last-child > td {
+  border-bottom: 0;
+}
+.topic-list .topic-list-item:hover > td {
+  background: var(--d-hover);
+}
+.topic-list th:first-child,
+.topic-list td:first-child {
+  padding-left: 1.5rem;
+}
+.topic-list th:last-child,
+.topic-list td:last-child {
+  padding-right: 1.5rem;
+}
+.topic-list .topic-excerpt {
+  color: var(--a-mute);
+}
+// numbers: tidy, aligned, replies in ink and the rest muted
+.topic-list .num {
+  font-variant-numeric: tabular-nums;
+}
+.topic-list .posts .number {
+  color: var(--primary);
+  font-weight: 600;
+}
+.topic-list .views,
+.topic-list .views .number,
+.topic-list .activity a {
+  color: var(--a-mute);
+}
+// overlapping avatar stack, each ringed in the card colour
+.topic-list .posters img.avatar {
+  box-shadow: 0 0 0 2px var(--a-card);
+}
+.topic-list .posters a:not(:first-of-type) {
+  margin-left: -8px;
+}
+// tags read as quiet #text, not chips
+.topic-list .discourse-tags .discourse-tag.box,
+.latest-topic-list .discourse-tags .discourse-tag.box {
+  background: none;
+  padding: 0;
+  font-size: var(--font-down-1);
+  color: var(--a-mute);
+}
+.topic-list .discourse-tags .discourse-tag.box::before,
+.latest-topic-list .discourse-tags .discourse-tag.box::before {
+  content: "#";
+}
+.topic-list .discourse-tags .tag-icon,
+.latest-topic-list .discourse-tags .tag-icon {
+  display: none;
+}
+
+// ---------- categories page: category list + latest column ----------
+.category-list {
+  @extend %a-list-card;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.category-list thead th {
+  padding-top: 1rem;
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  color: var(--a-mute);
+  border-bottom: 1px solid var(--a-line);
+}
+.category-list tbody tr > td {
+  border-bottom: 1px solid var(--a-line);
+}
+.category-list tbody tr:last-child > td {
+  border-bottom: 0;
+}
+.category-list tbody tr:hover > td {
+  background: var(--d-hover);
+}
+.category-list td.category {
+  padding-left: 1.5rem;
+}
+.category-list .category-description {
+  color: var(--a-mute);
+}
+.category-list .topics .value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.categories-and-latest .latest-topic-list {
+  @extend %a-list-card;
+  overflow: hidden;
+}
+.categories-and-latest .latest-topic-list-item {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--a-line);
+}
+.categories-and-latest .latest-topic-list-item:last-child {
+  border-bottom: 0;
+}
+.categories-and-latest .latest-topic-list-item:hover {
+  background: var(--d-hover);
+}

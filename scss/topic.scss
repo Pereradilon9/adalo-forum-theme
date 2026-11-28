@@ -1,0 +1,100 @@
+// Phase 3b: topic page. Title, posts as calm cards, the Solved summary and the accepted answer.
+
+// ---------- title ----------
+#topic-title h1 .fancy-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+#topic-title .topic-status.--solved .d-icon {
+  color: var(--a-ok);
+}
+
+// ---------- posts as cards ----------
+.topic-post article.boxed {
+  margin-bottom: 0.75rem;
+  padding: 1.1rem 1.4rem 0.6rem;
+  border-radius: var(--a-radius-l);
+  background: var(--a-card);
+  box-shadow: var(--a-shadow), inset 0 0 0 1px var(--a-line);
+}
+// core separates posts with lines; the cards do that job now
+.topic-post .topic-body,
+.topic-post .topic-avatar {
+  border-top: 0;
+}
+.topic-post .topic-meta-data .names a {
+  font-weight: 600;
+  color: var(--primary);
+}
+.topic-post .topic-meta-data .user-title {
+  color: var(--a-mute);
+}
+.topic-post .post-infos,
+.topic-post .post-infos a {
+  color: var(--a-mute);
+}
+.topic-post .cooked {
+  line-height: 1.65;
+}
+// actions under each post: round, quiet until hovered
+.topic-post .post-controls .btn {
+  border-radius: 10px;
+  color: var(--a-mute);
+}
+.topic-post .post-controls .btn:hover {
+  background: var(--d-hover);
+  color: var(--primary);
+}
+
+// ---------- Solved summary inside the first post ----------
+.d-post-accordion.accepted-answers {
+  border-radius: var(--a-radius);
+  background: var(--a-ok-bg);
+  box-shadow: inset 0 0 0 1px var(--a-ok-line);
+  overflow: hidden;
+}
+.d-post-accordion.accepted-answers .d-post-accordion__header {
+  background: transparent;
+  border: 0;
+}
+.d-post-accordion.accepted-answers .accepted-answers__title {
+  color: var(--a-ok);
+  font-weight: 650;
+  font-size: var(--font-0);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.d-post-accordion.accepted-answers .accepted-answers__title .d-icon {
+  color: var(--a-ok);
+}
+.d-post-accordion.accepted-answers .d-post-accordion-item {
+  background: transparent;
+  border: 0;
+}
+
+// ---------- the accepted answer itself ----------
+.topic-post:has(.accepted-text) article.boxed {
+  box-shadow: var(--a-shadow), inset 0 0 0 2px var(--a-ok);
+}
+.topic-post .accepted-text,
+.topic-post .accepted-label {
+  color: var(--a-ok);
+  font-weight: 650;
+}
+
+// ---------- summary card at the end (views, people) ----------
+.topic-map {
+  border-radius: var(--a-radius-l);
+  background: var(--a-card);
+  box-shadow: inset 0 0 0 1px var(--a-line);
+  border-top: 0;
+}
+
+// ---------- phones: tighter cards ----------
+.mobile-view .topic-post article.boxed {
+  padding: 0.9rem 1rem 0.5rem;
+  border-radius: var(--a-radius);
+}
