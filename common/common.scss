@@ -183,3 +183,136 @@ h1, h2, h3, .fancy-title {
   font-weight: 600 !important;
   letter-spacing: -0.005em;
 }
+
+// ---------- home hero (core welcome banner, restyled) ----------
+// Core keeps the banner, search and its keyboard shortcut. We hide its stock headline and show
+// the greeting from adalo-hero.gjs instead. Photo and mist come from color_definitions.scss,
+// so Day and Night each download only their own photo.
+body {
+  overflow-x: clip; // full-bleed hero must not add a sideways scrollbar
+}
+.welcome-banner {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 1.75rem;
+  background: var(--a-hero) var(--a-hero-pos) / cover no-repeat;
+}
+// no sidebar: photo runs edge to edge and slides up under the glass header
+body:not(.has-sidebar-page) .welcome-banner {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: calc(-1 * var(--header-offset, 4.5rem) - 1rem); // header height + the main column's top padding
+  padding-top: var(--header-offset, 4.5rem);
+}
+// with the sidebar open: a rounded photo card inside the content column
+body.has-sidebar-page .welcome-banner {
+  margin-top: 1rem;
+  border-radius: var(--a-radius-l);
+  overflow: hidden;
+}
+.welcome-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--a-mist);
+}
+body:not(.has-sidebar-page) .welcome-banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7rem;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent, var(--secondary));
+}
+.welcome-banner .welcome-banner__wrap {
+  background: none;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 4.5rem;
+  text-align: center;
+}
+.welcome-banner .welcome-banner__title {
+  display: none;
+}
+
+// greeting
+.adalo-greet__title {
+  margin: 0 0 1.75rem;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  color: var(--a-hero-ink);
+}
+.adalo-greet__title b {
+  font-weight: 700;
+  color: var(--a-hero-accent);
+}
+.adalo-greet__sub {
+  margin: -1rem auto 1.75rem;
+  max-width: 34rem;
+  font-size: var(--font-up-1);
+  line-height: 1.5;
+  color: var(--a-hero-ink);
+  opacity: 0.82;
+}
+
+// search: a bright glass field (no second blur: the header owns the only backdrop-filter)
+.welcome-banner .welcome-banner__search-menu {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.welcome-banner .search-input--welcome-banner {
+  min-height: 3.5rem;
+  border: 0;
+  border-radius: var(--a-radius);
+  background: var(--a-glass);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 9%, transparent),
+    0 18px 40px -20px rgb(0 0 0 / 0.45);
+}
+.welcome-banner .search-input--welcome-banner input {
+  font-size: var(--font-up-1);
+  background: transparent;
+}
+.welcome-banner .search-input--welcome-banner:focus-within {
+  box-shadow:
+    0 0 0 2px var(--tertiary),
+    0 18px 40px -20px rgb(0 0 0 / 0.45);
+}
+
+// quick links under the search box
+.adalo-quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.25rem;
+}
+.adalo-quick a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.25rem;
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  color: var(--a-hero-ink);
+  opacity: 0.86;
+}
+.adalo-quick a:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 700px) {
+  .welcome-banner .welcome-banner__wrap {
+    padding: 3rem 1rem 2.75rem;
+  }
+  .adalo-quick {
+    gap: 0.25rem 1rem;
+  }
+}
