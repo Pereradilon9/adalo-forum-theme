@@ -396,3 +396,45 @@ body:not(.has-sidebar-page) .welcome-banner::after {
 // ---------- phase 3: lists and topic page (scss/ folder) ----------
 @import "lists";
 @import "topic";
+
+// ---------- back button (adalo-back.gjs) ----------
+.adalo-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin: 0 0.35rem 0 -0.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.adalo-back:hover {
+  background: var(--d-hover);
+}
+.adalo-back:active {
+  transform: translateX(-2px);
+}
+.adalo-back:focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+}
+// phones: tighter so the logo and icons keep their room
+.mobile-view .adalo-back {
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0 0.15rem 0 -0.75rem;
+}
+
+// ---------- phones: quick links as a tidy 2 x 2 instead of 3 + 1 ----------
+.mobile-view .adalo-quick {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  column-gap: 1.75rem;
+}

@@ -258,3 +258,10 @@ html:not(.mobile-view) .topic-list td:last-child {
   overflow-wrap: anywhere;
   max-width: 100%;
 }
+
+// tags as #text need their own spacing ("#new #announcements", not "#new#announcements")
+.discourse-tags .discourse-tag.box,
+.list-tags .discourse-tag.box,
+#topic-title .discourse-tag.box {
+  margin-right: 0.45rem;
+}
