@@ -10,6 +10,13 @@ import { ajax } from "discourse/lib/ajax";
 import { apiInitializer } from "discourse/lib/api";
 
 const HOME = /^\/(latest|new|unread|top)?(\?.*)?$/;
+const LIST_ROUTES = [
+  "discovery.latest",
+  "discovery.new",
+  "discovery.unread",
+  "discovery.top",
+  "discovery.hot",
+];
 const ROADMAP_ID = 10;
 const SHOW_CATEGORIES = 6;
 
@@ -34,8 +41,14 @@ class AdaloHomeSide extends Component {
     }
   }
 
+  // topic lists on the home page only (Latest, New, Top), never the Categories page or a category
   get show() {
-    return !this.site.mobileView && HOME.test(this.router.currentURL || "/");
+    const route = this.router.currentRouteName || "";
+    return (
+      !this.site.mobileView &&
+      LIST_ROUTES.includes(route) &&
+      HOME.test(this.router.currentURL || "/")
+    );
   }
 
   get categories() {
