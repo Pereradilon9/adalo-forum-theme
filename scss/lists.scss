@@ -273,11 +273,11 @@ html:not(.mobile-view) .topic-list td:last-child {
 
 // ---------- Home, like the canvas (adalo-home.gjs) ----------
 // core's filter row and New Topic button give way to the tabs in the list card and the header button
-body.adalo-home .list-controls {
+body.adalo-home-page .list-controls {
   display: none;
 }
 // the canvas list has Topic / Posters / Replies / Activity
-body.adalo-home .topic-list .views {
+body.adalo-home-page .topic-list .views {
   display: none;
 }
 .adalo-home {
@@ -635,7 +635,7 @@ body.adalo-home-root .adalo-home__list .topic-list-bottom {
 
 // /latest, /new, /top: their own plain page. No hero, no pinned card, no sidebar: a title, the tabs and
 // the full list that keeps loading. Home ("/") keeps the hero, pinned card and sidebar.
-body.adalo-home:not(.adalo-home-root) .welcome-banner {
+body.adalo-home-page:not(.adalo-home-root) .welcome-banner {
   display: none;
 }
 .adalo-home--list {

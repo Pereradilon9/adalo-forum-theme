@@ -233,7 +233,7 @@ class AdaloHome extends Component {
 
   <template>
     {{#if this.isHome}}
-      {{bodyClass "adalo-home"}}
+      {{bodyClass "adalo-home-page"}}
       {{#if this.isRoot}}{{bodyClass "adalo-home-root"}}{{/if}}
       <div class="adalo-home {{unless this.isRoot 'adalo-home--list'}}">
         <div class="adalo-home__main">
