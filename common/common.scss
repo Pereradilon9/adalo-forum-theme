@@ -199,8 +199,11 @@ body {
 }
 // no sidebar: photo runs edge to edge and slides up under the glass header
 body:not(.has-sidebar-page) .welcome-banner {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  // a little wider than the window on both sides (the extra is clipped), so the photo always
+  // reaches both edges whatever the scrollbar width
+  width: auto;
+  margin-left: calc(50% - 50vw - 1rem);
+  margin-right: calc(50% - 50vw - 1rem);
   margin-top: calc(-1 * var(--header-offset, 4.5rem) - 1rem); // header height + the main column's top padding
   padding-top: var(--header-offset, 4.5rem);
 }
