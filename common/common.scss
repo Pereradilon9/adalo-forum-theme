@@ -396,6 +396,7 @@ body:not(.has-sidebar-page) .welcome-banner::after {
 // ---------- phase 3: lists and topic page (scss/ folder) ----------
 @import "lists";
 @import "topic";
+@import "phone";
 
 // ---------- back button (adalo-back.gjs) ----------
 .adalo-back {

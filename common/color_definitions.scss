@@ -24,4 +24,6 @@
   --a-ok: #{dark-light-choose(#06614f, #6fd6bd)};
   --a-ok-bg: #{dark-light-choose(#dff1ec, #12302a)};
   --a-ok-line: #{dark-light-choose(#9fd6c6, #2a5a50)};
+  // shadow under the phone bar: stronger at Night so it still lifts off the dark page
+  --a-bar-shade: #{dark-light-choose(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.6))};
 }
