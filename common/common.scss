@@ -397,6 +397,7 @@ body:not(.has-sidebar-page) .welcome-banner::after {
 @import "lists";
 @import "topic";
 @import "phone";
+@import "footer";
 
 // ---------- back button (adalo-back.gjs) ----------
 .adalo-back {
@@ -483,4 +484,24 @@ body:not(.has-sidebar-page) .welcome-banner::after {
   .adalo-new {
     animation: none;
   }
+}
+
+// suggestions open under the hero search: box and panel join into one shape (no notches at the corners)
+.welcome-banner .search-menu-container:has(.search-menu-panel) .search-input.search-input--welcome-banner {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.welcome-banner .search-menu-container .search-menu-panel {
+  margin-top: 0;
+  border: 0;
+  border-radius: 0 0 20px 20px;
+  background: var(--a-card);
+  box-shadow:
+    inset 0 1px 0 var(--a-line),
+    0 24px 48px -24px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+}
+// the cards overlap the bottom of the hero, so while suggestions are open the hero sits above them
+.welcome-banner:has(.search-menu-panel) {
+  z-index: 3;
 }

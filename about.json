@@ -4,7 +4,7 @@
   "authors": "Adalo",
   "about_url": null,
   "license_url": null,
-  "theme_version": "0.8.3",
+  "theme_version": "0.9.0",
   "assets": {
     "hero-day": "assets/hero-day.jpg",
     "hero-night": "assets/hero-night.jpg",
@@ -17,7 +17,9 @@
     "cat-general-discussion": "assets/cat/general-discussion.jpg",
     "cat-jobs-freelance": "assets/cat/jobs-freelance.jpg",
     "cat-success-stories": "assets/cat/success-stories.jpg",
-    "cat-contests": "assets/cat/contests.jpg"
+    "cat-contests": "assets/cat/contests.jpg",
+    "foot-day": "assets/foot-day.jpg",
+    "foot-night": "assets/foot-night.jpg"
   },
   "color_schemes": {
     "Adalo Day": {

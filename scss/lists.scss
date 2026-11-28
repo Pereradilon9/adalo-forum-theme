@@ -647,3 +647,15 @@ body.adalo-home-page:not(.adalo-home-root) .welcome-banner {
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+
+// Home: the cards start 40px up into the bottom of the photo, like the canvas (30px on phones)
+body.adalo-home-root .welcome-banner {
+  margin-bottom: -40px;
+}
+.mobile-view body.adalo-home-root .welcome-banner {
+  margin-bottom: -30px;
+}
+.adalo-home {
+  position: relative;
+  z-index: 1;
+}

@@ -34,4 +34,15 @@
   --a-bar-shade: #{dark-light-choose(rgb(19 33 29 / 0.35), rgb(0 0 0 / 0.7))};
   // glow under the phone New topic button (softer at Night, where a bright glow looks muddy)
   --a-fab-glow: #{dark-light-choose(rgb(0 122 99 / 0.45), rgb(63 208 174 / 0.28))};
+  // footer photo, its mist (fades up from the page colour) and logo switch
+  --a-foot: url(#{dark-light-choose($foot-day, $foot-night)});
+  --a-foot-pos: #{unquote(dark-light-choose("center 62%", "center 70%"))};
+  --a-foot-mist: #{unquote(dark-light-choose(
+      "linear-gradient(180deg, var(--secondary) 0%, rgb(244 247 246 / 0.93) 40%, rgb(244 247 246 / 0.55) 72%, rgb(244 247 246 / 0.15) 100%)",
+      "linear-gradient(180deg, var(--secondary) 0%, rgb(14 16 17 / 0.8) 40%, rgb(14 16 17 / 0.45) 75%, rgb(14 16 17 / 0.55) 100%)"
+    ))};
+  --a-foot-legal: #{dark-light-choose(#13211d, #ffffff)};
+  --a-foot-rule: #{dark-light-choose(rgb(19 33 29 / 0.15), rgb(255 255 255 / 0.3))};
+  --a-show-day: #{dark-light-choose(inline-block, none)};
+  --a-show-night: #{dark-light-choose(none, inline-block)};
 }
