@@ -174,10 +174,12 @@ h1, h2, h3, .fancy-title {
   letter-spacing: -0.005em;
 }
 
-// topic titles everywhere (topic list, Latest column on the categories page): core rules are more specific
-html body .topic-list .main-link a.title,
-html body .topic-list .category-topic-link .main-link a.title,
-html body .latest-topic-list .main-link a.title {
-  font-weight: 600;
+// topic titles everywhere (topic list, Latest column on the categories page). Core sets read
+// (.visited) titles back to normal weight with a more specific rule, so this one has to win outright.
+.topic-list .main-link a.title,
+.topic-list .main-link a.title.visited,
+.latest-topic-list .main-link a.title,
+.latest-topic-list .main-link a.title.visited {
+  font-weight: 600 !important;
   letter-spacing: -0.005em;
 }
