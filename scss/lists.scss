@@ -438,6 +438,36 @@ body.adalo-home .topic-list .views {
   color: var(--primary);
   box-shadow: inset 0 -2.5px 0 var(--tertiary);
 }
+// Home ("/"): the first 12 topics, no endless loading, then "View all topics" (the full list is /latest)
+body.adalo-home-root .adalo-home__list .topic-list-item:nth-child(n + 13) {
+  display: none;
+}
+body.adalo-home-root .adalo-home__list .load-more-sentinel,
+body.adalo-home-root .adalo-home__list .topic-list-bottom {
+  display: none;
+}
+.adalo-home__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem;
+  border-top: 1px solid var(--a-line);
+  font-weight: 650;
+  color: var(--tertiary);
+}
+.adalo-home__more:hover {
+  background: var(--d-hover);
+}
+.adalo-home__more svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .adalo-home__all {
   font-size: var(--font-down-1);
   font-weight: 600;

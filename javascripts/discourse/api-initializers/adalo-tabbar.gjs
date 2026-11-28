@@ -125,39 +125,6 @@ class AdaloTabbar extends Component {
   </template>
 }
 
-// Hide the bar while scrolling down to read; bring it back on the slightest scroll up or at the
-// end of the page. One passive listener, at most one class change per animation frame. It only
-// toggles a body class, so on desktop (no bar) it changes nothing.
-function hideOnScroll() {
-  let lastY = window.scrollY;
-  let ticking = false;
-  const update = () => {
-    const y = window.scrollY;
-    const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
-    if (y > lastY + 6 && y > 120 && !nearBottom) {
-      document.body.classList.add("adalo-bar-tucked");
-    } else if (y < lastY - 6 || y <= 120 || nearBottom) {
-      document.body.classList.remove("adalo-bar-tucked");
-    }
-    lastY = y;
-    ticking = false;
-  };
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
-    },
-    { passive: true }
-  );
-}
-
 export default apiInitializer((api) => {
   api.renderInOutlet("below-footer", AdaloTabbar);
-  // no viewport check here: reading the phone/desktop flag while the app starts is what
-  // triggered Discourse's "static-viewport-initialization" notice
-  hideOnScroll();
-  api.onPageChange(() => document.body.classList.remove("adalo-bar-tucked"));
 });

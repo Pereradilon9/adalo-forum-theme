@@ -171,6 +171,12 @@ class AdaloHome extends Component {
     return isHomeList(this.router);
   }
 
+  // "/" is Home: a short list and a "View all topics" button. /latest, /new and /top are the
+  // full lists that keep loading as you scroll.
+  get isRoot() {
+    return /^\/(\?.*)?$/.test(this.router.currentURL || "/");
+  }
+
   get route() {
     return this.router.currentRouteName || "";
   }
@@ -186,7 +192,9 @@ class AdaloHome extends Component {
 
   // the first pinned topic becomes the big card above the list (and its row is hidden below)
   get pinned() {
-    const topics = this.args.outletArgs?.model?.topics || [];
+    // core's discovery model is { list, filterType }: the topics live on model.list
+    const model = this.args.outletArgs?.model;
+    const topics = model?.list?.topics || model?.topics || [];
     const t = topics.find((x) => x.pinned);
     if (!t) {
       return null;
@@ -211,6 +219,7 @@ class AdaloHome extends Component {
   <template>
     {{#if this.isHome}}
       {{bodyClass "adalo-home"}}
+      {{#if this.isRoot}}{{bodyClass "adalo-home-root"}}{{/if}}
       <div class="adalo-home">
         <div class="adalo-home__main">
           {{#if this.pinned}}
@@ -248,6 +257,12 @@ class AdaloHome extends Component {
               <a class="adalo-home__all" href="/latest">All topics</a>
             </header>
             {{yield}}
+            {{#if this.isRoot}}
+              <a class="adalo-home__more" href="/latest">
+                View all topics
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            {{/if}}
           </section>
         </div>
         <AdaloHomeSide />
