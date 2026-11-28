@@ -187,3 +187,133 @@
 #topic-progress .bg {
   background: var(--a-ok-bg);
 }
+
+// ---------- breadcrumb above the title (adalo-topic.gjs) ----------
+.adalo-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  max-width: calc(
+    var(--topic-avatar-width, 45px) + var(--topic-body-width, 690px) +
+      (var(--topic-body-width-padding, 0.75rem) * 2) + 3.8rem
+  );
+  margin: 0.5rem 0 0.35rem;
+  font-size: var(--font-down-1);
+  font-weight: 600;
+  color: var(--a-mute);
+}
+.adalo-crumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--a-mute);
+}
+.adalo-crumb a:hover {
+  color: var(--primary);
+}
+.adalo-crumb a[aria-current] {
+  color: var(--primary);
+}
+.adalo-crumb i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex: none;
+}
+.adalo-crumb__sep {
+  opacity: 0.6;
+}
+// the breadcrumb now carries the categories, so the badges under the title would repeat them
+// (tags under the title stay)
+body:has(.adalo-crumb) #topic-title .topic-category > .badge-category__wrapper {
+  display: none;
+}
+
+// ---------- stat tiles above the first post ----------
+.adalo-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: calc(
+    var(--topic-avatar-width, 45px) + var(--topic-body-width, 690px) +
+      (var(--topic-body-width-padding, 0.75rem) * 2) + 3.8rem
+  );
+  margin: 0.25rem 0 1rem;
+}
+.adalo-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 14px;
+  background: var(--a-card);
+  box-shadow: inset 0 0 0 1px var(--a-line);
+  color: var(--primary);
+}
+.adalo-stat > span:last-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.adalo-stat b {
+  font-size: var(--font-up-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.adalo-stat small {
+  font-size: var(--font-down-2);
+  color: var(--a-mute);
+}
+// the Solved tile: green, links to the answer
+.adalo-stat--ok {
+  background: var(--a-ok-bg);
+  box-shadow: inset 0 0 0 1px var(--a-ok-line);
+  color: var(--a-ok);
+}
+.adalo-stat--ok:hover {
+  box-shadow: inset 0 0 0 1.5px var(--a-ok);
+}
+.adalo-stat--ok b {
+  font-size: var(--font-0);
+}
+.adalo-stat--ok small {
+  color: color-mix(in srgb, var(--a-ok) 75%, var(--a-mute));
+}
+.adalo-stat--ok svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+// overlapping faces of the people in the thread
+.adalo-stat__faces {
+  display: inline-flex;
+}
+.adalo-stat__faces img {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--a-card);
+}
+.adalo-stat__faces img + img {
+  margin-left: -8px;
+}
+// phones: tiles wrap naturally like the design (2 rows), just a little more compact
+.mobile-view .adalo-stats {
+  gap: 0.4rem;
+}
+.mobile-view .adalo-stat {
+  min-height: 3rem;
+  padding: 0.45rem 0.7rem;
+  gap: 0.45rem;
+  border-radius: 12px;
+}
+.mobile-view .adalo-stat b {
+  font-size: var(--font-0);
+}
