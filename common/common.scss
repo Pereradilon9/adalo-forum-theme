@@ -173,3 +173,11 @@ h1, h2, h3, .fancy-title {
   font-weight: 600;
   letter-spacing: -0.005em;
 }
+
+// topic titles everywhere (topic list, Latest column on the categories page): core rules are more specific
+html body .topic-list .main-link a.title,
+html body .topic-list .category-topic-link .main-link a.title,
+html body .latest-topic-list .main-link a.title {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
