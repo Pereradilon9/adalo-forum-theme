@@ -157,6 +157,20 @@ h1, h2, h3, .fancy-title {
 .d-header .custom-header-links {
   display: none;
 }
+// on a long topic, core shows the topic title in the header: give it the room
+.d-header:has(.extra-info-wrapper) .adalo-nav {
+  display: none;
+}
+// once the page scrolls under the floating header, fade the strip above and around it so text
+// never collides with the pill. Not while the home hero is on screen (the photo runs under it).
+body:not(.welcome-banner--visible) .d-header-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -0.75rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--secondary) 55%, color-mix(in srgb, var(--secondary) 0%, transparent));
+}
 // phones get the bottom bar (phase 7), not header links
 .mobile-view .adalo-nav {
   display: none;

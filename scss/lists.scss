@@ -108,20 +108,23 @@
 .topic-list .posters a:not(:first-of-type) {
   margin-left: -8px;
 }
-// tags read as quiet #text, not chips
-.topic-list .discourse-tags .discourse-tag.box,
-.latest-topic-list .discourse-tags .discourse-tag.box {
+// tags read as quiet #text, not chips, everywhere (lists, topic titles, Latest column)
+.discourse-tags .discourse-tag.box,
+.list-tags .discourse-tag.box,
+#topic-title .discourse-tag.box {
   background: none;
   padding: 0;
   font-size: var(--font-down-1);
   color: var(--a-mute);
 }
-.topic-list .discourse-tags .discourse-tag.box::before,
-.latest-topic-list .discourse-tags .discourse-tag.box::before {
+.discourse-tags .discourse-tag.box::before,
+.list-tags .discourse-tag.box::before,
+#topic-title .discourse-tag.box::before {
   content: "#";
 }
-.topic-list .discourse-tags .tag-icon,
-.latest-topic-list .discourse-tags .tag-icon {
+.discourse-tags .discourse-tag .tag-icon,
+.list-tags .discourse-tag .tag-icon,
+#topic-title .discourse-tag .tag-icon {
   display: none;
 }
 
