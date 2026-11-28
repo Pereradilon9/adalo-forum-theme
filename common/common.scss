@@ -221,6 +221,15 @@ body:not(.has-sidebar-page) .welcome-banner {
   margin-top: calc(-1 * var(--header-offset, 4.5rem) - 1rem); // header height + the main column's top padding
   padding-top: var(--header-offset, 4.5rem);
 }
+// core hides the welcome banner below ~640px; the approved phone design keeps the hero
+body .welcome-banner {
+  display: block;
+}
+// phones have no scrollbar: exactly the screen width (any extra makes the page zoom out)
+.mobile-view body:not(.has-sidebar-page) .welcome-banner {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
 // with the sidebar open: a rounded photo card inside the content column
 body.has-sidebar-page .welcome-banner {
   margin-top: 1rem;
