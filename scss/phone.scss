@@ -1,101 +1,80 @@
-// Phase 7a: phone navigation. A floating glass island at the bottom (adalo-tabbar.gjs) that
-// mirrors the floating glass header at the top, plus a trimmed phone header.
-// Everything that hides core pieces is gated on the island actually being on the page
+// Phase 7a: phone navigation (adalo-tabbar.gjs). A floating pill of tabs plus a separate glowing
+// New topic button, floating above the bottom edge like the glass header floats at the top.
+// The active tab grows into an inner pill with its label (white by Day, charcoal by Night).
+// Everything that hides core pieces is gated on the bar being on the page
 // (body:has(.adalo-tabbar)), so if it ever fails to load, phones keep core's header icons.
-// Motion: transform/opacity only, plus one small rotating ring; all of it off for reduced motion.
+// Motion: transforms, opacity and the active tab's width only; all off for reduced motion.
 
-$a-bar-h: 64px; // island height
-$a-bar-gap: 12px; // space around the island
-$a-fab: 56px; // round New topic button
-$a-notch: 37px; // notch radius (fab radius + a 9px gap)
+$a-bar-h: 60px;
+$a-bar-gap: 12px;
 $a-safe: env(safe-area-inset-bottom, 0px);
+$a-ease: cubic-bezier(0.3, 1.3, 0.5, 1); // gentle spring
 
-// ---------- the island ----------
+// ---------- layout ----------
+// core doesn't apply border-box here: without it the tab padding is added on top of the widths
+// and the bar ran past the right edge of a 375px phone
+.adalo-tabbar,
+.adalo-tabbar * {
+  box-sizing: border-box;
+}
 .adalo-tabbar {
   position: fixed;
   left: $a-bar-gap;
   right: $a-bar-gap;
   bottom: calc(#{$a-bar-gap} + #{$a-safe});
   z-index: 900; // under modals and the composer, over page content
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  height: $a-bar-h;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   transition: transform 0.38s cubic-bezier(0.2, 0.9, 0.25, 1);
 }
-// tucked away while scrolling down to read
 body.adalo-bar-tucked .adalo-tabbar {
   transform: translateY(calc(100% + #{$a-bar-gap} + #{$a-safe} + 24px));
 }
 
-// frosted glass with a round notch carved out of the top edge for the + button
-.adalo-tabbar__island {
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  background: color-mix(in srgb, var(--a-card) 86%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 9%, transparent);
-  -webkit-mask: radial-gradient(circle #{$a-notch} at 50% -4px, transparent 97%, #000 100%);
-  mask: radial-gradient(circle #{$a-notch} at 50% -4px, transparent 97%, #000 100%);
-}
-// soft shadow under the island (its own layer: a mask would clip a box-shadow)
-.adalo-tabbar::before {
-  content: "";
-  position: absolute;
-  inset: 10px 8px -6px;
-  z-index: -1;
-  border-radius: 24px;
-  background: var(--a-bar-shade);
-  filter: blur(16px);
-  pointer-events: none;
-}
-
-// ---------- sliding "liquid" indicator ----------
-.adalo-tabbar__blob {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 20%; // one of five slots
-  pointer-events: none;
-  transform: translateX(calc(var(--a-slot, 0) * 100%));
-  transition:
-    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 0.2s ease;
-}
-.adalo-tabbar__blob::before {
-  content: "";
-  position: absolute;
-  inset: 9px 10px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--a-teal) 14%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-teal) 22%, transparent);
-}
-.adalo-tabbar.at-0 { --a-slot: 0; }
-.adalo-tabbar.at-1 { --a-slot: 1; }
-.adalo-tabbar.at-3 { --a-slot: 3; }
-.adalo-tabbar.at-4 { --a-slot: 4; }
-.adalo-tabbar.at-none .adalo-tabbar__blob {
-  opacity: 0;
+// ---------- the pill ----------
+.adalo-tabbar__pill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: $a-bar-h;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--a-bar-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 var(--a-bar-top),
+    inset 0 0 0 1px var(--a-bar-edge),
+    0 16px 34px -14px var(--a-bar-shade);
 }
 
 // ---------- tabs ----------
-.adalo-tabbar a {
+.adalo-tab {
   position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
-  min-height: 44px;
-  font-size: 0.68rem;
-  font-weight: 600;
+  gap: 0;
+  height: 46px;
+  min-width: 46px; // comfortable tap target
+  padding: 0 12px;
+  border-radius: 999px;
   color: var(--a-mute);
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.2s ease,
+    gap 0.4s #{$a-ease};
 }
-.adalo-tabbar a svg {
+.adalo-tab svg {
+  flex: none;
   width: 22px;
   height: 22px;
   fill: none;
@@ -104,33 +83,48 @@ body.adalo-bar-tucked .adalo-tabbar {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.adalo-tabbar a.on {
-  color: var(--a-teal);
+// the label is hidden on resting tabs and slides open on the active one
+.adalo-tab__label {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.4s #{$a-ease},
+    opacity 0.2s ease;
 }
-// a small hop when a tab becomes active
-.adalo-tabbar a.on svg,
-.adalo-tabbar a.on .adalo-tabbar__me {
-  animation: a-hop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+.adalo-tab.on {
+  gap: 0.45rem;
+  padding: 0 16px 0 13px;
+  color: var(--a-bar-ink);
+  background: var(--a-bar-active);
+  box-shadow: 0 6px 16px -8px var(--a-bar-shade), inset 0 1px 0 var(--a-bar-top);
 }
-@keyframes a-hop {
-  0% { transform: translateY(0) scale(1); }
-  35% { transform: translateY(-4px) scale(1.08); }
-  100% { transform: translateY(0) scale(1); }
+.adalo-tab.on .adalo-tab__label {
+  max-width: 7rem;
+  opacity: 1;
 }
-.adalo-tabbar__me {
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  object-fit: cover;
-  box-shadow: 0 0 0 2px var(--a-card), 0 0 0 3.5px var(--a-line);
+.adalo-tab.on svg {
+  stroke-width: 2.1;
 }
-.adalo-tabbar a.on .adalo-tabbar__me {
-  box-shadow: 0 0 0 2px var(--a-card), 0 0 0 3.5px var(--a-teal);
+.adalo-tab:active {
+  transform: scale(0.95);
 }
-.adalo-tabbar__badge {
+.adalo-tab:focus-visible,
+.adalo-tabbar__fab:focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 2px;
+}
+
+// unread count on Alerts
+.adalo-tab__icon {
+  position: relative;
+  display: inline-flex;
+}
+.adalo-tab__badge {
   position: absolute;
-  top: 0.45rem;
-  left: calc(50% + 3px);
+  top: -7px;
+  right: -9px;
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
@@ -141,66 +135,64 @@ body.adalo-bar-tucked .adalo-tabbar {
   font-weight: 700;
   line-height: 18px;
   text-align: center;
-  box-shadow: 0 0 0 2px var(--a-card);
-}
-.adalo-tabbar a:focus-visible {
-  outline: 2px solid var(--tertiary);
-  outline-offset: -4px;
-  border-radius: 16px;
+  box-shadow: 0 0 0 2px var(--a-bar-solid);
 }
 
-// ---------- the + button in the notch, with the same travelling light as New Topic ----------
-.adalo-tabbar a.adalo-tabbar__fab {
-  align-self: start;
-  justify-self: center;
-  width: $a-fab;
-  height: $a-fab;
-  min-height: 0;
-  margin-top: calc(-#{$a-fab} / 2 - 4px);
+// your avatar on the You tab
+.adalo-tab__me {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--a-bar-solid), 0 0 0 3.5px var(--a-line);
+}
+.adalo-tab.on .adalo-tab__me {
+  box-shadow: 0 0 0 2px var(--a-bar-active), 0 0 0 3.5px var(--a-teal);
+}
+.adalo-tab:has(.adalo-tab__me) {
+  padding: 0 7px;
+}
+.adalo-tab.on:has(.adalo-tab__me) {
+  padding: 0 16px 0 8px;
+}
+
+// ---------- New topic: its own glowing circle ----------
+.adalo-tabbar__fab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $a-bar-h;
+  height: $a-bar-h;
   border-radius: 999px;
   color: #fff;
-  background: radial-gradient(circle at 35% 30%, #1fb394, #007a63 60%, #00594a);
-  box-shadow: 0 12px 24px -8px rgb(0 122 99 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.35);
-  transition: transform 0.15s ease;
+  background: radial-gradient(120% 120% at 30% 20%, #34c7a6 0%, #007a63 70%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -6px 14px rgb(0 60 48 / 0.35),
+    0 14px 30px -10px rgb(0 122 99 / 0.75),
+    0 0 0 1px rgb(0 122 99 / 0.25);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s #{$a-ease}, box-shadow 0.2s ease;
 }
-.adalo-tabbar a.adalo-tabbar__fab:active {
-  transform: scale(0.92);
-}
-.adalo-tabbar a.adalo-tabbar__fab svg {
+.adalo-tabbar__fab svg {
   width: 26px;
   height: 26px;
+  fill: none;
+  stroke: currentColor;
   stroke-width: 2.2;
+  stroke-linecap: round;
 }
-// thin glowing ring that follows the notch edge
-.adalo-tabbar__ring {
-  position: absolute;
-  left: calc(50% - #{$a-notch});
-  top: calc(-4px - #{$a-notch});
-  width: calc(#{$a-notch} * 2);
-  height: calc(#{$a-notch} * 2);
-  border-radius: 999px;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--a-loop),
-    transparent 0 60%,
-    var(--a-teal-hi) 75%,
-    #fff 80%,
-    var(--a-teal-hi) 85%,
-    transparent 97%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: a-loop 5s linear infinite;
-  pointer-events: none;
+.adalo-tabbar__fab:active {
+  transform: scale(0.92) rotate(90deg);
 }
 
-// ---------- make room for the island ----------
-$a-bar-room: calc(#{$a-bar-h} + #{$a-bar-gap} + #{$a-safe} + 1.5rem);
+// ---------- make room for the bar ----------
 body:has(.adalo-tabbar) #main-outlet {
-  padding-bottom: $a-bar-room;
+  padding-bottom: calc(#{$a-bar-h} + #{$a-bar-gap} + #{$a-safe} + 1.5rem);
 }
-// bottom-fixed core pieces (topic progress box, dismiss buttons) ride above the island
+// bottom-fixed core pieces (topic progress box, dismiss buttons) ride above the bar
 body:has(.adalo-tabbar) #topic-progress-wrapper,
 body:has(.adalo-tabbar) .floating-dismiss,
 body:has(.adalo-tabbar) .dismiss-container-bottom {
@@ -212,35 +204,32 @@ body.adalo-bar-tucked:has(.adalo-tabbar) .floating-dismiss,
 body.adalo-bar-tucked:has(.adalo-tabbar) .dismiss-container-bottom {
   bottom: calc(#{$a-bar-gap} + #{$a-safe});
 }
-// while writing a post, or with a dialog open, the island steps aside
+// while writing a post, with a dialog open, or with a menu panel open, the bar steps aside
 body:has(#reply-control.open) .adalo-tabbar,
 body:has(#reply-control.draft) .adalo-tabbar,
-body:has(.d-modal) .adalo-tabbar {
+body:has(.d-modal) .adalo-tabbar,
+body:has(.menu-panel.drop-down) .adalo-tabbar {
   display: none;
 }
-// installed to a home screen, core adds its own bottom nav: the island replaces it
+// installed to a home screen, core adds its own bottom nav: this bar replaces it
 body:has(.adalo-tabbar) .footer-nav {
   display: none;
 }
 
-// ---------- phone header: logo, light/dark switch and the menu ----------
-// search, the avatar and Log In / Sign Up live in the island now
+// ---------- phone header: logo, light/dark, menu, avatar ----------
+// search and Log In / Sign Up live in the bar now. The avatar stays: its menu holds log out,
+// preferences and the rest of the account links, which have no other home on phones.
 .mobile-view body:has(.adalo-tabbar) .d-header .search-dropdown,
-.mobile-view body:has(.adalo-tabbar) .d-header .header-dropdown-toggle.current-user,
 .mobile-view body:has(.adalo-tabbar) .d-header .auth-buttons {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .adalo-tabbar,
-  .adalo-tabbar__blob,
-  .adalo-tabbar a.adalo-tabbar__fab {
+  .adalo-tab,
+  .adalo-tab__label,
+  .adalo-tabbar__fab {
     transition: none;
-  }
-  .adalo-tabbar a.on svg,
-  .adalo-tabbar a.on .adalo-tabbar__me,
-  .adalo-tabbar__ring {
-    animation: none;
   }
   body.adalo-bar-tucked .adalo-tabbar {
     transform: none; // never hide it for people who've asked for less motion

@@ -24,6 +24,12 @@
   --a-ok: #{dark-light-choose(#06614f, #6fd6bd)};
   --a-ok-bg: #{dark-light-choose(#dff1ec, #12302a)};
   --a-ok-line: #{dark-light-choose(#9fd6c6, #2a5a50)};
-  // shadow under the phone bar: stronger at Night so it still lifts off the dark page
-  --a-bar-shade: #{dark-light-choose(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.6))};
+  // phone bottom bar: frosted pill, the active tab's inner pill, its ink, highlights and shadow
+  --a-bar-bg: #{dark-light-choose(rgb(244 247 246 / 0.93), rgb(27 30 32 / 0.9))};
+  --a-bar-solid: #{dark-light-choose(#f4f7f6, #1b1e20)};
+  --a-bar-active: #{dark-light-choose(#ffffff, #2c3235)};
+  --a-bar-ink: #{dark-light-choose(#13211d, #ffffff)};
+  --a-bar-top: #{dark-light-choose(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.07))};
+  --a-bar-edge: #{dark-light-choose(rgb(19 33 29 / 0.07), rgb(255 255 255 / 0.08))};
+  --a-bar-shade: #{dark-light-choose(rgb(19 33 29 / 0.35), rgb(0 0 0 / 0.7))};
 }
